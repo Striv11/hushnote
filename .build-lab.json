@@ -1,0 +1,7 @@
+{
+  "name": "hushnote",
+  "description": "Private speech-to-notes: on-device Whisper plus local keyword, topic and summary extraction.",
+  "language": "TypeScript",
+  "arc_days": 7,
+  "pages": true
+}
