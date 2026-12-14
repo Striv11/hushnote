@@ -33,7 +33,7 @@ Everything runs in the browser tab: Whisper through transformers.js (ONNX/WASM, 
 ```
 Key invariants: no network calls other than the one-time static model download; text analysis is pure, deterministic and framework-free (`src/text`).
 
-Status: day 1 implements `src/text` tokenizer, sentence splitter, stopwords and RAKE.
+Status: `src/text` has the tokenizer, sentence splitter, stopwords, RAKE, TF-IDF, TextRank summaries, TextTiling topic segmentation and action-item/question detection.
 
 ## Setup
 Prerequisites: Node 22+.
@@ -55,7 +55,7 @@ Planned. The day-1 build contains a placeholder page where pasted text yields ke
 ## Roadmap
 See [PLAN.md](PLAN.md) for the 7-day arc.
 - [x] Day 1: scaffold, tokenizer, RAKE
-- [ ] Day 2: TF-IDF, TextRank, TextTiling, action items
+- [x] Day 2: TF-IDF, TextRank, TextTiling, action items
 - [ ] Day 3: audio pipeline
 - [ ] Day 4: Whisper worker
 - [ ] Day 5: UI
