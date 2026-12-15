@@ -14,3 +14,9 @@ Newest entries at the bottom. Each entry records what actually changed, what was
 - Tests use a 15-sentence, 3-topic fixture; both boundaries are found at the right sentences. 12 new tests.
 - Learned: questions that mention a deadline ("Can we ship by Friday?") must be classified as questions, so the question check precedes the commitment check.
 - Next: day 3, audio pipeline (resampler, VAD, chunker, stitcher).
+
+## 2026-12-16 — Day 3
+- Added `src/audio`: windowed-sinc resampler with downmix, energy VAD with adaptive noise floor and gap bridging, 30 s/5 s chunk planner, word-level stitcher (longest suffix/prefix match, timestamp fallback) and a browser `decodeFile` wrapper over `AudioContext`.
+- 14 new tests: a 440 Hz tone keeps its frequency and amplitude through 48k→16k and 8k→16k, content above the new Nyquist is attenuated, chunks cover every sample, and overlap duplicates are removed.
+- Learned: a naive linear resampler would alias; normalising the sinc kernel by its sum keeps gain flat at the edges. `decodeFile` is untested in node (needs a browser); it stays a thin wrapper.
+- Next: day 4, Transcriber interface, fake transcriber, worker protocol with progress/cancel, transformers.js Whisper.
